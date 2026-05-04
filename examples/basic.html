@@ -4,21 +4,169 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PopAuth — Basic Example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; gap: 16px; background: #f5f5f5; }
-  button { padding: 12px 28px; border-radius: 10px; border: none; font-size: 15px; cursor: pointer; }
-  .signin { background: #4f46e5; color: #fff; }
-  .signup { background: #0e7a5a; color: #fff; }
-  #status { font-size: 14px; color: #555; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    min-height: 100vh;
+    background: #f8f8fb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    color: #111;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e4e4ee;
+    border-radius: 20px;
+    padding: 48px 40px;
+    width: 92%;
+    max-width: 420px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.06), 0 1px 4px rgba(0,0,0,.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7c3aed;
+    background: rgba(124,58,237,.08);
+    border: 1px solid rgba(124,58,237,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111;
+    letter-spacing: -.4px;
+    margin-bottom: 4px;
+  }
+
+  .sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
+
+  button {
+    flex: 1;
+    padding: 13px 20px;
+    border-radius: 12px;
+    border: none;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform .14s, box-shadow .14s;
+    position: relative;
+    overflow: hidden;
+  }
+  button::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.15) 0%, transparent 100%);
+  }
+  button:hover { transform: translateY(-2px); }
+  button:active { transform: translateY(0); }
+
+  .signin {
+    background: linear-gradient(135deg, #6d28d9, #4f46e5);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(99,60,220,.25);
+  }
+  .signin:hover { box-shadow: 0 8px 22px rgba(99,60,220,.38); }
+
+  .signup {
+    background: linear-gradient(135deg, #0e7a5a, #0a6648);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(14,122,90,.2);
+  }
+  .signup:hover { box-shadow: 0 8px 22px rgba(14,122,90,.32); }
+
+  .status-box {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #f3f3f8;
+    border: 1px solid #e4e4ee;
+    font-size: 13px;
+    font-weight: 400;
+    color: #444;
+    text-align: left;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+    flex-shrink: 0;
+    transition: background .3s;
+  }
+  .status-dot.active { background: #22c55e; }
+
+  .footer-note {
+    font-size: 11px;
+    font-weight: 300;
+    color: #aaa;
+    margin-top: 20px;
+    text-align: center;
+    line-height: 1.6;
+  }
+  .footer-note a {
+    color: #7c3aed;
+    text-decoration: none;
+  }
+  .footer-note a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 
-<h2>PopAuth Basic Example</h2>
-<p id="status">Not signed in</p>
-<div style="display:flex;gap:10px">
-  <button class="signin" id="signinBtn">Sign in</button>
-  <button class="signup" id="signupBtn">Sign up</button>
+<div class="card">
+  <div class="badge">PopAuth SDK</div>
+  <h2>Basic Example</h2>
+  <p class="sub">A minimal integration showing sign-in and sign-up flows using the PopAuth SDK.</p>
+
+  <div class="btn-row">
+    <button class="signin" id="signinBtn">Sign in</button>
+    <button class="signup" id="signupBtn">Sign up</button>
+  </div>
+
+  <div class="status-box">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="status">Not signed in</span>
+  </div>
+
+  <p class="footer-note">
+    Popup provided by <a href="https://github.com/IMZX8000/sdk-popauth" target="_blank">sdk-popauth</a>.<br>
+    Replace Supabase credentials in the script below to go live.
+  </p>
 </div>
 
 <!--
@@ -40,10 +188,13 @@
 
   auth.onAuthChange((user, event) => {
     const status = document.getElementById('status');
+    const dot    = document.getElementById('statusDot');
     if (user) {
-      status.textContent = `Signed in as: ${user.email || user.user_metadata?.full_name || 'User'}`;
+      status.textContent = `Signed in as: ${user.user_metadata?.full_name || user.email || 'User'}`;
+      dot.classList.add('active');
     } else {
       status.textContent = 'Not signed in';
+      dot.classList.remove('active');
     }
   });
 </script>
