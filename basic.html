@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PopAuth — Basic Example</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; gap: 16px; background: #f5f5f5; }
+  button { padding: 12px 28px; border-radius: 10px; border: none; font-size: 15px; cursor: pointer; }
+  .signin { background: #4f46e5; color: #fff; }
+  .signup { background: #0e7a5a; color: #fff; }
+  #status { font-size: 14px; color: #555; }
+</style>
+</head>
+<body>
+
+<h2>PopAuth Basic Example</h2>
+<p id="status">Not signed in</p>
+<div style="display:flex;gap:10px">
+  <button class="signin" id="signinBtn">Sign in</button>
+  <button class="signup" id="signupBtn">Sign up</button>
+</div>
+
+<!--
+  Step 1: Copy auth-sdk.js into your project folder
+  Step 2: Update the path below if needed
+-->
+<script src="../auth-sdk.js"></script>
+<script>
+  const auth = new AuthSDK({
+    supabaseUrl: 'https://YOUR_PROJECT.supabase.co',  // ← replace
+    supabaseKey: 'YOUR_ANON_KEY',                      // ← replace
+    appId: 'basic-example',
+    // logoUrl: 'https://yourdomain.com/logo.png',     // ← optional
+    // logoAlt: 'My App',
+  });
+
+  document.getElementById('signinBtn').onclick = () => auth.openSignIn();
+  document.getElementById('signupBtn').onclick = () => auth.openSignUp();
+
+  auth.onAuthChange((user, event) => {
+    const status = document.getElementById('status');
+    if (user) {
+      status.textContent = `Signed in as: ${user.email || user.user_metadata?.full_name || 'User'}`;
+    } else {
+      status.textContent = 'Not signed in';
+    }
+  });
+</script>
+</body>
+</html>
